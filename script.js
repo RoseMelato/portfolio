@@ -78,12 +78,12 @@ document.getElementById("mySidenav").style.width = "0";
 }
 
 //email
-  emailjs.init("YOUR_USER_ID"); // Replace with your EmailJS User ID
+  emailjs.init("3CWBYjiky_rY-T2yX"); // Replace with your EmailJS User ID
 
     document.getElementById("contact-form").addEventListener("submit", function (e) {
       e.preventDefault();
 
-      emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this).then(
+      emailjs.sendForm("service_tpqyrnj", "ejs-test-mail-service", this).then(
         function () {
           document.getElementById("form-message").innerText = "Message sent successfully!";
         },
