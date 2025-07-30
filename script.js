@@ -76,3 +76,22 @@ document.getElementById("mySidenav").style.width = "250px";
 function closeNav() {
 document.getElementById("mySidenav").style.width = "0";
 }
+
+//email
+  emailjs.init("YOUR_USER_ID"); // Replace with your EmailJS User ID
+
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this).then(
+        function () {
+          document.getElementById("form-message").innerText = "Message sent successfully!";
+        },
+        function (error) {
+          document.getElementById("form-message").innerText = "Failed to send message. Try again.";
+          console.error("EmailJS Error:", error);
+        }
+      );
+
+      this.reset();
+    });
